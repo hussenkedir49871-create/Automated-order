@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Login · AOPS{% endblock %}
+{% block content %}<div class="auth-card"><p class="eyebrow">WELCOME BACK</p><h1>Login</h1>
+<form method="post"><label>Email address</label><input type="email" name="email" required>
+<label>Password</label><input type="password" name="password" required>
+<button class="button full">Login</button></form>
+<p class="muted">New customer? <a href="{{ url_for('register') }}">Create an account</a></p>
+<div class="hint"><b>Demo admin:</b> admin@aops.local / admin123</div></div>{% endblock %}

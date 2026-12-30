@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Customer Dashboard · AOPS{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">CUSTOMER SPACE</p><h1>Hello, {{ user.name }}</h1><p class="muted">Create your schedule once. After Admin approval, recurring orders are created automatically.</p></div><span class="pill">{{ user.frequency|title }} customer</span></div>
+<div class="panel"><h2>Create recurring schedule</h2><p class="muted">Each meal (Breakfast, Lunch, Dinner) can be created as a separate schedule.</p>
+<form method="post" action="{{ url_for('create_schedule') }}" class="form-grid">
+<div><label>Product</label><select name="product_id" required>{% for p in products %}<option value="{{ p.id }}">{{ p.name }} — {{ '%.2f'|format(p.price) }} ETB (stock {{ p.stock }})</option>{% endfor %}</select></div>
+<div><label>Quantity</label><input type="number" name="quantity" min="1" value="1" required></div>
+<div><label>Frequency</label><select name="frequency" id="frequency" onchange="toggleFrequency()"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly (auto-renew)</option></select></div>
+<div><label>Meal / order type</label><select name="meal"><option>General</option><option>Breakfast</option><option>Lunch</option><option>Dinner</option></select></div>
+<div><label>Order time</label><input type="time" name="run_time" value="07:00" required></div>
+<div id="weekdayBox" style="display:none"><label>Weekday</label><select name="weekday"><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option><option value="6">Sunday</option></select></div>
+<div id="monthBox" style="display:none"><label>Day of month</label><input type="number" name="month_day" min="1" max="31" value="1"></div>
+<div class="span-all"><button class="button">Submit first order for Admin approval</button></div>
+</form></div>
+<div class="panel"><h2>My schedules</h2><div class="table-wrap"><table><tr><th>Product</th><th>Quantity</th><th>Frequency</th><th>Meal / time</th><th>Status</th><th>Next run</th></tr>
+{% for s in schedules %}<tr><td>{{ s.product.name }}</td><td>{{ s.quantity }}</td><td>{{ s.frequency|title }}</td><td>{{ s.meal }} · {{ s.run_time }}</td><td><span class="status {{ s.status }}">{{ s.status|title }}</span></td><td>{{ s.next_run_at.strftime('%Y-%m-%d %H:%M') if s.next_run_at else '—' }}</td></tr>{% else %}<tr><td colspan="6">You have not created a schedule yet.</td></tr>{% endfor %}</table></div></div>
+<div class="panel"><h2>Recent orders</h2><div class="table-wrap"><table><tr><th>Order</th><th>Product</th><th>Qty</th><th>Total</th><th>Source</th><th>Status</th><th>Date</th></tr>
+{% for o in orders %}<tr><td>#{{ o.id }}</td><td>{{ o.product.name }}</td><td>{{ o.quantity }}</td><td>{{ '%.2f'|format(o.total) }} ETB</td><td>{{ o.source }}</td><td>{{ o.status }}</td><td>{{ o.created_at.strftime('%Y-%m-%d %H:%M') }}</td></tr>{% else %}<tr><td colspan="7">No orders yet.</td></tr>{% endfor %}</table></div></div>
+<script>function toggleFrequency(){let f=document.getElementById('frequency').value;document.getElementById('weekdayBox').style.display=f==='weekly'?'block':'none';document.getElementById('monthBox').style.display=f==='monthly'?'block':'none';}</script>
+{% endblock %}

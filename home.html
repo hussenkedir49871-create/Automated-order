@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div><p class="eyebrow">SMART RECURRING ORDERS</p><h1>Set it once.<br><em>We process it automatically.</em></h1>
+  <p class="lead">Create a daily, weekly, or monthly order schedule. Admin reviews your first request, then the system automatically creates future orders.</p>
+  <div class="actions"><a class="button" href="{{ url_for('register') }}">Create Customer Account</a><a class="button secondary" href="{{ url_for('login') }}">Sign In</a></div></div>
+  <div class="hero-card"><div class="round-icon">↻</div><h3>Automatic order cycle</h3><ol><li>Customer creates a schedule</li><li>Admin approves the first request</li><li>System creates recurring orders</li><li>Admin monitors order activity</li></ol></div>
+</section>
+<h2>Available products</h2>
+<div class="cards">
+{% for p in products %}<article class="product"><h3>{{ p.name }}</h3><p>{{ p.description }}</p><strong>{{ '%.2f'|format(p.price) }} ETB</strong><small>Stock: {{ p.stock }}</small></article>{% else %}<p>No products are available yet.</p>{% endfor %}
+</div>
+{% endblock %}
